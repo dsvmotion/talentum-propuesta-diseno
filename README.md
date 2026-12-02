@@ -1,8 +1,8 @@
-# talentum-propuesta-diseno
+# Talentum — propuesta de diseño
 
-Prototipo estático de propuesta de diseño. No es el sitio oficial.
-Las páginas van con `noindex` y no deben indexarse.
+Prototipo estático de una nueva dirección visual (tech enterprise, base oscura).
+No es el sitio oficial de Talentum. Todas las páginas van con `noindex` y `robots.txt` en Disallow.
 
-Textos e imágenes tomados de la web publicada.
+Textos e imágenes tomados de talentum.es. Sin métricas inventadas.
 
 Vista: https://dsvmotion.github.io/talentum-propuesta-diseno/
