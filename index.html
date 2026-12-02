@@ -1,242 +1,28 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Talentum — propuesta de diseño</title>
-<meta name="robots" content="noindex, nofollow, noarchive">
-<meta name="description" content="Propuesta de diseño para Talentum: coaching sistémico de equipos y liderazgo para organizaciones que se enfrentan a la incertidumbre.">
-<link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preload" as="image" href="img/hero-estudio.jpg">
-<link rel="preload" href="fonts/HankenGrotesk-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/t.css?v=6">
-
-<script src="js/vendor/lenis.min.js?v=6" defer></script>
-<script src="js/vendor/gsap.min.js?v=6" defer></script>
-<script src="js/vendor/ScrollTrigger.min.js?v=6" defer></script>
-<script src="js/app.js?v=6" defer></script>
-<script src="js/hero-scene.js?v=6" defer></script>
-</head>
-<body>
-<a class="skip" href="#contenido">Saltar al contenido</a>
-<img class="leaf-follow" src="img/leaf-t-mark.png" width="80" height="83" alt="" aria-hidden="true">
-<header class="site-header">
-  <div class="header-in"><a class="logo" href="index.html" aria-label="Talentum, inicio">
-  <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><polygon points="14,2.6 25.4,14 14,25.4 2.6,14" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
-  <span class="logo-type"><span>Talen</span><span>tum</span></span>
-</a><div class="nav-desk"><a href="index.html" class="is-on" aria-current="page">Inicio</a><a href="programas.html" class="">Programas</a><a href="casos.html" class="">Casos</a><a href="metodo.html" class="">Método</a><a href="equipo.html" class="">Equipo</a></div>
-<a class="cta header-cta" href="equipo.html#reserva">Reservar una primera conversación</a>
-<button class="menu-btn" type="button" aria-expanded="false" aria-controls="drawer">Menú</button></div>
-</header>
-<div class="drawer" id="drawer" hidden>
-  <div class="drawer-top"><a class="logo" href="index.html" aria-label="Talentum, inicio">
-  <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><polygon points="14,2.6 25.4,14 14,25.4 2.6,14" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
-  <span class="logo-type"><span>Talen</span><span>tum</span></span>
-</a><button class="drawer-close" type="button">Cerrar</button></div>
-  <nav><a href="index.html" class="is-on">Inicio</a><a href="programas.html" class="">Programas</a><a href="casos.html" class="">Casos</a><a href="metodo.html" class="">Método</a><a href="equipo.html" class="">Equipo</a><a href="equipo.html#reserva">Reservar una primera conversación</a></nav>
-  <div class="drawer-foot"><p>juan.londono@talentum.es · +34 620 294 447</p><p>Estudio Talentum · Las Vistillas, Madrid</p></div>
-</div>
-
-<main id="contenido">
-  <section class="hero">
-    <div class="hero-frame">
-      <div class="hero-copy">
-        <h1 class="hero-title"><span class="line"><span>Coaching</span></span><span class="line"><span>sistémico</span></span><span class="line"><span>de equipos.</span></span></h1>
-        <p class="hero-lead">Para organizaciones que se enfrentan a la incertidumbre. Diseñamos propuestas a medida y nos convertimos en socios durante el tiempo que duran las intervenciones.</p>
-        <div class="hero-actions">
-          <a class="cta" href="equipo.html#reserva">Reservar una primera conversación</a>
-          <a class="cta cta-ghost" href="programas.html">Ver programas</a>
-        </div>
-      </div>
-      <div class="hero-stage" data-hero-scene>
-        <div class="hero-rig">
-          <img class="poster" src="img/hero-estudio.jpg" fetchpriority="high" alt="Juan Londoño y una colaboradora trabajan en la pizarra del estudio Talentum, en Las Vistillas." width="1022" height="554">
-          <img class="hplane hplane-a" src="img/estudio-conversacion.jpg" alt="" width="1024" height="555" aria-hidden="true" loading="lazy" decoding="async">
-          <img class="hplane hplane-b" src="img/estudio-muro.jpg" alt="" width="1024" height="555" aria-hidden="true" loading="lazy" decoding="async">
-          <img class="hplane hplane-leaf" src="img/leaf-t.png" alt="" width="360" height="374" aria-hidden="true" loading="lazy" decoding="async">
-        </div>
-        <canvas class="hero-gl" aria-hidden="true"></canvas>
-      </div>
-    </div>
-  </section>
-
-  <section class="clients">
-    <div class="clients-in">
-      <h2>Han confiado en Talentum</h2>
-      <div class="client-row">
-        <span>Amadeus</span><span>Vodafone</span><span>Thales</span><span>Inditex</span>
-        <span>Banco Santander</span><span>American Express</span><span>Bank of America</span>
-        <span>IKEA</span><span>Quirón Salud</span><span>Meliá</span>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <div class="grid">
-        <div class="intro-copy" data-enter>
-          <h2 class="section-h"><span class="line"><span>Socios para</span></span><span class="line"><span>el tiempo que dura</span></span><span class="line"><span>el trabajo.</span></span></h2>
-          <p>Talentum es una consultora de coaching sistémico de equipos y de liderazgo. Las propuestas se diseñan a medida de cada organización. El estudio propio está en Las Vistillas, Madrid.</p>
-        </div>
-        <div class="intro-photo" data-enter>
-          <div class="frame photo-zoom">
-            <img src="img/estudio-conversacion.jpg" alt="Conversación de trabajo junto a la pizarra del estudio Talentum." width="1024" height="555">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta name="description" content="Propuesta de diseño para Talentum. Coaching sistémico de equipos y liderazgo. No es el sitio oficial." />
+    <title>Talentum — propuesta de diseño</title>
+    <link rel="icon" href="/talentum-propuesta-diseno/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" as="image" href="/talentum-propuesta-diseno/img/hero-estudio.jpg" fetchpriority="high" />
+  </head>
+  <body>
+    <div id="root">
+      <section class="hero">
+        <div class="hero-frame">
+          <div class="hero-copy">
+            <h1 class="hero-title">Coaching sistémico de equipos.</h1>
+            <p class="hero-lead">Para organizaciones que se enfrentan a la incertidumbre. Diseñamos propuestas a medida y nos convertimos en socios durante el tiempo que duran las intervenciones.</p>
+          </div>
+          <div class="hero-stage">
+            <img class="poster" src="/talentum-propuesta-diseno/img/hero-estudio.jpg" width="1022" height="554" alt="Juan Londoño y una colaboradora trabajan en la pizarra del estudio Talentum, en Las Vistillas." fetchpriority="high" />
           </div>
         </div>
-      </div>
+      </section>
     </div>
-  </section>
-
-  <section class="stats-band">
-    <div class="stats-frame">
-      <div class="bg" data-parallax>
-        <img src="img/viaducto.jpg" alt="El viaducto junto a Las Vistillas, en Madrid, cerca del estudio Talentum." width="1024" height="554">
-      </div>
-      <div class="veil" aria-hidden="true"></div>
-      <div class="stats-in">
-        <h2>Lo que Talentum ha publicado de su trayectoria.</h2>
-        <div class="stats">
-          <div class="stat"><b>+<span class="num" data-count="1000">1.000</span></b><span class="lbl">Mentores entrenados: «más de un millar», según la página de training.</span></div>
-          <div class="stat"><b>+<span class="num" data-count="12">12</span></b><span class="lbl">Años trabajando con CTT® en diagnóstico de cultura corporativa.</span></div>
-          <div class="stat"><b>+<span class="num" data-count="40">40</span></b><span class="lbl">Organizaciones y cerca de 1.000 líderes, en el trabajo con CTT®.</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section mist orbit-story">
-    <div class="wrap">
-      <div class="grid orbit-pin">
-        <h2 class="section-h"><span class="line"><span>Ocho programas,</span></span><span class="line"><span>a medida.</span></span></h2>
-        <p class="lede">La ficha técnica recoge solo el formato que Talentum ha publicado. El siguiente paso es una primera conversación.</p>
-        <div class="mods orbit-mods">
-          <a class="mod wide" href="programas.html">
-            <h3>Coaching sistémico de equipos</h3>
-            <p>La mirada sistémica permite, de forma simple y concreta, obtener alternativas no incluidas en el mapa de posibles soluciones. Se trata de representar fuera, en un espacio físico, las relaciones y dinámicas de un equipo.</p>
-            <div class="fiche"><span>Estudio · hasta 20 personas</span><span>Triángulo SySt®</span></div>
-          </a>
-          <a class="mod" href="programas.html">
-            <h3>Training y mentoring</h3>
-            <p>Creemos más en el itinerario que en un taller aislado. El entrenamiento de mentores es en sí un proceso de formación en comunicación, liderazgo y gestión de equipos.</p>
-            <div class="fiche"><span>Programa de 6 meses</span><span>Grandes empresas, España e internacional</span></div>
-          </a>
-          <a class="mod" href="programas.html">
-            <h3>Talento en femenino</h3>
-            <p>Cinco sesiones grupales y tres individuales (counselling). Lo han diseñado Sara Ferreras, Pilar García de Viedma y Remedios Torrijos a partir de su trabajo con mujeres directivas.</p>
-            <div class="fiche"><span>5 sesiones grupales</span><span>3 sesiones individuales</span></div>
-          </a>
-        </div>
-        <p style="grid-column:1 / -1;margin:8px 0 0"><a class="cta cta-ghost dark" href="programas.html">Ver los ocho programas</a></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <div class="grid play-grid">
-        <div class="play-copy" data-enter>
-          <h2 class="section-h"><span class="line"><span>Jugamos</span></span><span class="line"><span>seriamente.</span></span></h2>
-          <p>Creemos en la diversión y en el grupo como elementos esenciales del entrenamiento. Las figuras del estudio sirven para poner a la vista, en un espacio físico, las relaciones de un equipo.</p>
-        </div>
-        <div class="play-stage">
-          <div class="play-card">
-            <img src="img/playmobil-equipo.jpg" alt="Figuras del estudio Talentum dispuestas como un equipo, en el método de coaching sistémico." width="902" height="603">
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section mist">
-    <div class="wrap">
-      <div class="grid">
-        <h2 class="section-h"><span class="line"><span>Casos publicados.</span></span></h2>
-        <p class="lede">Solo se nombra a la organización cuando Talentum lo ha publicado. No añadimos resultados que la web no publica.</p>
-        <div class="files" data-enter>
-          <a class="file lead" href="casos.html">
-            <span class="id">CF-01</span>
-            <h3>Más que Mentoring. Grupo Thales</h3>
-            <p class="meta">Proyecto citado en la página del Triángulo SySt®. Es el único caso en el que Talentum nombra a la organización. No se publica un resultado cuantificado.</p>
-          </a>
-          <a class="file" href="casos.html">
-            <span class="id">CF-04</span>
-            <h3>Mentoring y entrenamiento de directores</h3>
-            <p class="meta">Compañía líder en telecomunicaciones.</p>
-          </a>
-          <a class="file" href="casos.html">
-            <span class="id">CF-05</span>
-            <h3>Coaching de equipos y transformación cultural</h3>
-            <p class="meta">Empresa de autoportes para coches de alta gama, en 3 países.</p>
-          </a>
-        </div>
-        <p style="grid-column:1 / -1;margin:20px 0 0"><a class="cta cta-ghost dark" href="casos.html">Ver todos los case files</a></p>
-      </div>
-    </div>
-  </section>
-
-  <section class="section forest method-story">
-    <div class="method-pin">
-      <div class="method-copy">
-        <h2 class="section-h"><span class="line"><span>El método</span></span><span class="line"><span>que ya usan.</span></span></h2>
-        <p class="lede">Triángulo SySt®, CTT® y PDA Assessment. Talentum publica un método propio; la web actual no describe los vértices del triángulo, y aquí tampoco los reconstruimos.</p>
-        <div class="method-dots" aria-hidden="true"><span class="is-on"></span><span></span><span></span><span></span></div>
-      </div>
-      <div class="method-stage" aria-label="Herramientas del método, en secuencia">
-        <article class="mcard" data-step="0">
-          <h3>Triángulo SySt®</h3>
-          <p>Método propio, publicado como página en talentum.es. En esa misma página aparece el proyecto «Más que Mentoring. Grupo Thales». Los vértices no se describen en la web actual.</p>
-        </article>
-        <article class="mcard" data-step="1">
-          <h3>PDA Assessment</h3>
-          <p>Perfil conductual, de 10 a 20 minutos, para reportes individuales y de equipo.</p>
-        </article>
-        <article class="mcard" data-step="2">
-          <h3>CTT®</h3>
-          <p>Cultural Transformation Tools. Más de 12 años, más de 40 organizaciones y cerca de 1.000 líderes, según publica Talentum.</p>
-        </article>
-        <article class="mcard" data-step="3">
-          <h3>Constelaciones organizacionales</h3>
-          <p>Representar fuera, en un espacio físico, las dinámicas que bloquean a un equipo o a una organización.</p>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap">
-      <div class="grid">
-        <div class="contact" data-enter>
-          <h2 class="section-h"><span class="line"><span>Reservar una</span></span><span class="line"><span>primera conversación.</span></span></h2>
-          <p>Cuéntenos la organización y el reto. Esta reserva es una maqueta: en el prototipo no se envía nada.</p>
-        </div>
-        <form data-mock id="reserva" novalidate>
-  <div><label for="nombre">Nombre</label><input id="nombre" name="nombre" type="text" autocomplete="name" required></div>
-  <div><label for="org">Organización</label><input id="org" name="org" type="text" autocomplete="organization"></div>
-  <div><label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" required></div>
-  <div><label for="msg">Mensaje</label><textarea id="msg" name="msg" rows="4"></textarea></div>
-  <button class="cta" type="submit">Reservar una primera conversación</button>
-  <p class="form-note" role="status" aria-live="polite"></p>
-</form>
-      </div>
-    </div>
-  </section>
-</main>
-<footer class="foot">
-  <div class="foot-grid">
-    <div>
-      <a class="logo" href="index.html" aria-label="Talentum, inicio">
-  <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><polygon points="14,2.6 25.4,14 14,25.4 2.6,14" fill="none" stroke="currentColor" stroke-width="1.4"/></svg>
-  <span class="logo-type"><span>Talen</span><span>tum</span></span>
-</a>
-      <p style="margin-top:14px">Estudio Talentum<br>Las Vistillas, Madrid<br>C/ Beatriz Galindo, 4</p>
-      <p style="margin-top:10px"><a href="mailto:juan.londono@talentum.es">juan.londono@talentum.es</a><br>+34 620 294 447</p>
-    </div>
-    <div class="legal"><a href="index.html">Inicio</a><a href="programas.html">Programas</a><a href="casos.html">Casos</a><a href="metodo.html">Método</a><a href="equipo.html">Equipo</a></div>
-    <div>
-      <p>Coaching sistémico de equipos y liderazgo para organizaciones que se enfrentan a la incertidumbre.</p>
-    </div>
-  </div>
-  <p class="proto">Propuesta de diseño. No es el sitio oficial de Talentum. Textos e imágenes tomados de talentum.es.</p>
-</footer>
-</body>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>
