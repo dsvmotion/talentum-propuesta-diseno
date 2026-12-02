@@ -9,13 +9,13 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" as="image" href="img/hero-estudio.jpg">
 <link rel="preload" href="fonts/HankenGrotesk-400.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/t.css">
+<link rel="stylesheet" href="css/t.css?v=6">
 
-<script src="js/vendor/lenis.min.js" defer></script>
-<script src="js/vendor/gsap.min.js" defer></script>
-<script src="js/vendor/ScrollTrigger.min.js" defer></script>
-<script src="js/app.js" defer></script>
-<script src="js/hero-scene.js" defer></script>
+<script src="js/vendor/lenis.min.js?v=6" defer></script>
+<script src="js/vendor/gsap.min.js?v=6" defer></script>
+<script src="js/vendor/ScrollTrigger.min.js?v=6" defer></script>
+<script src="js/app.js?v=6" defer></script>
+<script src="js/hero-scene.js?v=6" defer></script>
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -49,7 +49,12 @@
         </div>
       </div>
       <div class="hero-stage" data-hero-scene>
-        <img class="poster" src="img/hero-estudio.jpg" fetchpriority="high" alt="Juan Londoño y una colaboradora trabajan en la pizarra del estudio Talentum, en Las Vistillas." width="1022" height="554">
+        <div class="hero-rig">
+          <img class="poster" src="img/hero-estudio.jpg" fetchpriority="high" alt="Juan Londoño y una colaboradora trabajan en la pizarra del estudio Talentum, en Las Vistillas." width="1022" height="554">
+          <img class="hplane hplane-a" src="img/estudio-conversacion.jpg" alt="" width="1024" height="555" aria-hidden="true" loading="lazy" decoding="async">
+          <img class="hplane hplane-b" src="img/estudio-muro.jpg" alt="" width="1024" height="555" aria-hidden="true" loading="lazy" decoding="async">
+          <img class="hplane hplane-leaf" src="img/leaf-t.png" alt="" width="360" height="374" aria-hidden="true" loading="lazy" decoding="async">
+        </div>
         <canvas class="hero-gl" aria-hidden="true"></canvas>
       </div>
     </div>

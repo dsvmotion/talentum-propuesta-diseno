@@ -4,13 +4,99 @@
   var stage = document.querySelector("[data-hero-scene]");
   if (!stage) return;
 
-  var mobile = window.matchMedia("(max-width:900px)").matches;
-  if (reduce || mobile) {
+  if (reduce) {
     stage.classList.add("is-static");
     return;
   }
+
+  var compact = window.matchMedia("(max-width:900px)").matches;
+
+  function initCssHero(stage) {
+    var rig = stage.querySelector(".hero-rig") || stage;
+    stage.classList.add("is-css3d");
+    var tiltX = 0, tiltY = 0, scrollP = 0, ox = 0, oy = 0;
+    var dragging = false, lx = 0, ly = 0, raf = 0, visible = true;
+
+    function apply() {
+      var rx = (-tiltY * 11 - scrollP * 14 + oy * 8);
+      var ry = (tiltX * 16 + ox * 10);
+      var tz = scrollP * 28;
+      rig.style.transform = "rotateX(" + rx.toFixed(2) + "deg) rotateY(" + ry.toFixed(2) + "deg) translateZ(" + tz.toFixed(1) + "px)";
+    }
+
+    function onScroll() {
+      var r = stage.getBoundingClientRect();
+      var vh = window.innerHeight || 1;
+      scrollP = 1 - Math.min(1, Math.max(0, r.bottom / (vh + r.height)));
+      apply();
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+
+    stage.addEventListener("pointerdown", function (e) {
+      dragging = true;
+      lx = e.clientX;
+      ly = e.clientY;
+      try { stage.setPointerCapture(e.pointerId); } catch (err) {}
+      maybeOrient();
+    });
+    stage.addEventListener("pointermove", function (e) {
+      if (!dragging) return;
+      tiltX += (e.clientX - lx) / 70;
+      tiltY += (e.clientY - ly) / 70;
+      tiltX = Math.max(-1, Math.min(1, tiltX));
+      tiltY = Math.max(-1, Math.min(1, tiltY));
+      lx = e.clientX;
+      ly = e.clientY;
+      apply();
+    });
+    function endDrag() { dragging = false; }
+    stage.addEventListener("pointerup", endDrag);
+    stage.addEventListener("pointercancel", endDrag);
+    stage.addEventListener("pointerleave", function () {
+      if (!dragging) {
+        tiltX *= 0.3;
+        tiltY *= 0.3;
+        apply();
+      }
+    });
+
+    var orientTried = false;
+    function maybeOrient() {
+      if (orientTried) return;
+      orientTried = true;
+      function listen() {
+        window.addEventListener("deviceorientation", function (e) {
+          if (e.gamma == null) return;
+          ox = Math.max(-1, Math.min(1, e.gamma / 28));
+          oy = Math.max(-1, Math.min(1, ((e.beta || 0) - 45) / 40));
+          apply();
+        }, { passive: true });
+      }
+      try {
+        if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") {
+          DeviceOrientationEvent.requestPermission().then(function (s) { if (s === "granted") listen(); }).catch(function () {});
+        } else if (typeof DeviceOrientationEvent !== "undefined") {
+          listen();
+        }
+      } catch (err) {}
+    }
+
+    if ("IntersectionObserver" in window) {
+      var io = new IntersectionObserver(function (entries) {
+        visible = entries[0] && entries[0].isIntersecting;
+      }, { threshold: 0.05 });
+      io.observe(stage);
+    }
+    onScroll();
+  }
+
+  if (compact) {
+    initCssHero(stage);
+    return;
+  }
+
   if (!window.WebGLRenderingContext) {
-    stage.classList.add("is-static");
+    initCssHero(stage);
     return;
   }
 
@@ -18,12 +104,12 @@
   function boot() {
     if (started) return;
     started = true;
-    var src = "js/vendor/three.min.js";
+    var src = "js/vendor/three.min.js?v=6";
     var s = document.createElement("script");
     s.src = src;
     s.async = true;
     s.onload = init;
-    s.onerror = function () { stage.classList.add("is-static"); };
+    s.onerror = function () { initCssHero(stage); };
     document.head.appendChild(s);
   }
 

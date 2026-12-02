@@ -2,9 +2,11 @@
   "use strict";
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* Lenis + GSAP share one ticker */
+  /* Lenis only on desktop: native scroll is more reliable with pins on touch */
+  var compact = window.matchMedia("(max-width:900px)").matches;
+  var coarse = window.matchMedia("(pointer:coarse)").matches;
   var lenis = null;
-  if (window.Lenis && !reduce) {
+  if (window.Lenis && !reduce && !compact) {
     lenis = new Lenis({ duration: 1.1, easing: function (t) { return Math.min(1, 1.001 - Math.pow(2, -10 * t)); } });
     if (window.gsap && window.ScrollTrigger) {
       lenis.on("scroll", ScrollTrigger.update);
@@ -118,6 +120,10 @@
   /* GSAP motion */
   if (window.gsap && window.ScrollTrigger) {
     gsap.registerPlugin(ScrollTrigger);
+    ScrollTrigger.config({ ignoreMobileResize: true });
+    if (!reduce && (compact || coarse)) {
+      ScrollTrigger.normalizeScroll(true);
+    }
     if (!reduce) {
       var heroLines = document.querySelectorAll(".hero-title .line > span");
       if (heroLines.length) {
@@ -165,24 +171,25 @@
         });
       }
 
-      var desktop = window.matchMedia("(min-width:901px)").matches;
-
-      /* Method: pinned 3D card flight */
+      /* Method: pinned 3D card flight (portrait-adapted on compact) */
       var methodPin = document.querySelector(".method-pin");
       var methodStory = document.querySelector(".method-story") || methodPin;
       var mcards = methodPin ? methodPin.querySelectorAll(".method-stage .mcard") : [];
       var dots = methodPin ? methodPin.querySelectorAll(".method-dots span") : [];
-      if (methodPin && mcards.length && desktop) {
-        gsap.set(mcards, { z: -280, rotationY: 28, rotationX: 8, y: 40, autoAlpha: 0, transformOrigin: "50% 50%" });
+      if (methodPin && mcards.length) {
+        var fly = compact ? 280 : 420;
+        var yaw = compact ? 28 : 42;
+        gsap.set(mcards, { z: compact ? -180 : -280, rotationY: compact ? 18 : 28, rotationX: 8, y: compact ? 24 : 40, autoAlpha: 0, transformOrigin: "50% 50%" });
         gsap.set(mcards[0], { z: 0, rotationY: 0, rotationX: 0, y: 0, autoAlpha: 1 });
         var mtl = gsap.timeline({
           scrollTrigger: {
             trigger: methodStory,
-            start: "top 72px",
-            end: "+=280%",
+            start: compact ? "top 64px" : "top 72px",
+            end: compact ? "+=220%" : "+=280%",
             pin: true,
             pinSpacing: true,
-            scrub: 0.65,
+            scrub: compact ? 0.45 : 0.65,
+            anticipatePin: 1,
             invalidateOnRefresh: true,
             onUpdate: function (self) {
               var i = Math.min(mcards.length - 1, Math.floor(self.progress * mcards.length * 0.999));
@@ -194,45 +201,47 @@
           var start = i / mcards.length;
           if (i > 0) {
             mtl.fromTo(card,
-              { z: -420, rotationY: i % 2 === 0 ? 42 : -42, rotationX: 10, y: 80, autoAlpha: 0 },
+              { z: -fly, rotationY: i % 2 === 0 ? yaw : -yaw, rotationX: 10, y: compact ? 50 : 80, autoAlpha: 0 },
               { z: 0, rotationY: 0, rotationX: 0, y: 0, autoAlpha: 1, duration: 0.22, ease: "power2.out" },
               start
             );
           }
           if (i < mcards.length - 1) {
             mtl.to(card,
-              { z: -180, rotationY: i % 2 === 0 ? -26 : 26, y: -30, autoAlpha: 0.15, duration: 0.18, ease: "power2.in" },
+              { z: compact ? -140 : -180, rotationY: i % 2 === 0 ? -18 : 18, y: compact ? -18 : -30, autoAlpha: 0, duration: 0.18, ease: "power2.in" },
               i === 0 ? 0.02 : start + 0.18
             );
           }
         });
       }
 
-      /* Programas: roulette in 3D that settles to the grid */
+      /* Programas: roulette in 3D that settles to the grid (stacked on compact) */
       var orbit = document.querySelector(".orbit-mods");
       var orbitWrap = document.querySelector(".orbit-story") || document.querySelector(".orbit-pin") || (orbit && orbit.closest(".section"));
-      if (orbit && orbitWrap && desktop) {
+      if (orbit && orbitWrap) {
         var oCards = orbit.querySelectorAll(".mod");
-        gsap.set(orbit, { perspective: 1400, transformStyle: "preserve-3d" });
+        gsap.set(orbit, { perspective: compact ? 1000 : 1400, transformStyle: "preserve-3d" });
         var otl = gsap.timeline({
           scrollTrigger: {
             trigger: orbitWrap,
-            start: "top 80px",
-            end: "+=180%",
+            start: compact ? "top 64px" : "top 80px",
+            end: compact ? "+=150%" : "+=180%",
             pin: true,
             pinSpacing: true,
-            scrub: 0.7,
+            scrub: compact ? 0.45 : 0.7,
+            anticipatePin: 1,
             invalidateOnRefresh: true
           }
         });
         otl.fromTo(oCards, {
-          z: function (i) { return -260 - Math.abs(i - 1) * 40; },
-          rotationY: function (i, _t, arr) { return (i - (arr.length - 1) / 2) * 38; },
-          x: function (i, _t, arr) { return (i - (arr.length - 1) / 2) * 40; },
-          y: 30,
-          autoAlpha: 0.7
+          z: function (i) { return compact ? (-50 - i * 20) : (-260 - Math.abs(i - 1) * 40); },
+          rotationY: function (i, _t, arr) { return compact ? (i % 2 === 0 ? 12 : -12) : (i - (arr.length - 1) / 2) * 38; },
+          rotationX: compact ? 8 : 0,
+          x: function (i, _t, arr) { return compact ? 0 : (i - (arr.length - 1) / 2) * 40; },
+          y: function (i) { return compact ? (12 + i * 10) : 30; },
+          autoAlpha: 1
         }, {
-          z: 0, rotationY: 0, x: 0, y: 0, autoAlpha: 1,
+          z: 0, rotationY: 0, rotationX: 0, x: 0, y: 0, autoAlpha: 1,
           duration: 1,
           ease: "power2.inOut",
           stagger: 0.04
