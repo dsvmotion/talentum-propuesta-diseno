@@ -102,6 +102,19 @@
     });
   });
 
+  /* Magnetic CTAs (fine pointers) */
+  if (fine && !reduce) {
+    document.querySelectorAll(".cta").forEach(function (btn) {
+      btn.addEventListener("pointermove", function (e) {
+        var r = btn.getBoundingClientRect();
+        var dx = e.clientX - (r.left + r.width / 2);
+        var dy = e.clientY - (r.top + r.height / 2);
+        btn.style.transform = "translate(" + (dx * 0.16) + "px," + (dy * 0.2 - 2) + "px)";
+      });
+      btn.addEventListener("pointerleave", function () { btn.style.transform = ""; });
+    });
+  }
+
   /* GSAP motion */
   if (window.gsap && window.ScrollTrigger) {
     gsap.registerPlugin(ScrollTrigger);
@@ -149,6 +162,90 @@
           end: "+=200",
           pin: true,
           pinSpacing: true
+        });
+      }
+
+      var desktop = window.matchMedia("(min-width:901px)").matches;
+
+      /* Method: pinned 3D card flight */
+      var methodPin = document.querySelector(".method-pin");
+      var methodStory = document.querySelector(".method-story") || methodPin;
+      var mcards = methodPin ? methodPin.querySelectorAll(".method-stage .mcard") : [];
+      var dots = methodPin ? methodPin.querySelectorAll(".method-dots span") : [];
+      if (methodPin && mcards.length && desktop) {
+        gsap.set(mcards, { z: -280, rotationY: 28, rotationX: 8, y: 40, autoAlpha: 0, transformOrigin: "50% 50%" });
+        gsap.set(mcards[0], { z: 0, rotationY: 0, rotationX: 0, y: 0, autoAlpha: 1 });
+        var mtl = gsap.timeline({
+          scrollTrigger: {
+            trigger: methodStory,
+            start: "top 72px",
+            end: "+=280%",
+            pin: true,
+            pinSpacing: true,
+            scrub: 0.65,
+            invalidateOnRefresh: true,
+            onUpdate: function (self) {
+              var i = Math.min(mcards.length - 1, Math.floor(self.progress * mcards.length * 0.999));
+              dots.forEach(function (d, n) { d.classList.toggle("is-on", n === i); });
+            }
+          }
+        });
+        mcards.forEach(function (card, i) {
+          var start = i / mcards.length;
+          if (i > 0) {
+            mtl.fromTo(card,
+              { z: -420, rotationY: i % 2 === 0 ? 42 : -42, rotationX: 10, y: 80, autoAlpha: 0 },
+              { z: 0, rotationY: 0, rotationX: 0, y: 0, autoAlpha: 1, duration: 0.22, ease: "power2.out" },
+              start
+            );
+          }
+          if (i < mcards.length - 1) {
+            mtl.to(card,
+              { z: -180, rotationY: i % 2 === 0 ? -26 : 26, y: -30, autoAlpha: 0.15, duration: 0.18, ease: "power2.in" },
+              i === 0 ? 0.02 : start + 0.18
+            );
+          }
+        });
+      }
+
+      /* Programas: roulette in 3D that settles to the grid */
+      var orbit = document.querySelector(".orbit-mods");
+      var orbitWrap = document.querySelector(".orbit-story") || document.querySelector(".orbit-pin") || (orbit && orbit.closest(".section"));
+      if (orbit && orbitWrap && desktop) {
+        var oCards = orbit.querySelectorAll(".mod");
+        gsap.set(orbit, { perspective: 1400, transformStyle: "preserve-3d" });
+        var otl = gsap.timeline({
+          scrollTrigger: {
+            trigger: orbitWrap,
+            start: "top 80px",
+            end: "+=180%",
+            pin: true,
+            pinSpacing: true,
+            scrub: 0.7,
+            invalidateOnRefresh: true
+          }
+        });
+        otl.fromTo(oCards, {
+          z: function (i) { return -260 - Math.abs(i - 1) * 40; },
+          rotationY: function (i, _t, arr) { return (i - (arr.length - 1) / 2) * 38; },
+          x: function (i, _t, arr) { return (i - (arr.length - 1) / 2) * 40; },
+          y: 30,
+          autoAlpha: 0.7
+        }, {
+          z: 0, rotationY: 0, x: 0, y: 0, autoAlpha: 1,
+          duration: 1,
+          ease: "power2.inOut",
+          stagger: 0.04
+        });
+      }
+
+      /* Casos: rows arrive from depth */
+      var files = document.querySelectorAll(".files .file");
+      if (files.length) {
+        gsap.fromTo(files, { z: -160, y: 36, rotationX: 8, autoAlpha: 0 }, {
+          z: 0, y: 0, rotationX: 0, autoAlpha: 1,
+          duration: 0.7, ease: "power3.out", stagger: 0.08,
+          scrollTrigger: { trigger: files[0].parentNode, start: "top 82%" }
         });
       }
     } else {

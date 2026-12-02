@@ -14,6 +14,7 @@
 <script src="js/vendor/gsap.min.js" defer></script>
 <script src="js/vendor/ScrollTrigger.min.js" defer></script>
 <script src="js/app.js" defer></script>
+<script src="js/hero-scene.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#contenido">Saltar al contenido</a>
@@ -42,19 +43,30 @@
       <p>Triángulo SySt®, CTT® y PDA Assessment. Los vértices del triángulo no se describen en la web actual.</p>
     </div>
   </header>
-  <section class="section forest" style="padding-top:48px">
-    <div class="wrap">
-      <div class="grid">
-        <div class="tools-nav" role="tablist">
-          <button role="tab" id="tab-syst" aria-controls="panel-syst" type="button" data-tool="syst" class="is-on" aria-selected="true">Triángulo SySt®</button>
-          <button role="tab" id="tab-pda" aria-controls="panel-pda" type="button" data-tool="pda" aria-selected="false">PDA Assessment</button>
-          <button role="tab" id="tab-ctt" aria-controls="panel-ctt" type="button" data-tool="ctt" aria-selected="false">CTT®</button>
-          <button role="tab" id="tab-const" aria-controls="panel-const" type="button" data-tool="const" aria-selected="false">Constelaciones</button>
-        </div>
-        <div role="tabpanel" id="panel-syst" aria-labelledby="tab-syst" class="tool-panel" data-tool="syst"><h3>Triángulo SySt®</h3><p>Método propio, publicado como página en talentum.es. En esa misma página aparece el proyecto «Más que Mentoring. Grupo Thales». Los vértices no se describen en la web actual, y no los dibujamos.</p></div>
-        <div role="tabpanel" id="panel-pda" aria-labelledby="tab-pda" class="tool-panel" data-tool="pda" hidden><h3>PDA Assessment</h3><p>Perfil conductual, de 10 a 20 minutos, para reportes individuales y de equipo.</p></div>
-        <div role="tabpanel" id="panel-ctt" aria-labelledby="tab-ctt" class="tool-panel" data-tool="ctt" hidden><h3>CTT®</h3><p>Cultural Transformation Tools. Más de 12 años, más de 40 organizaciones y cerca de 1.000 líderes, según publica Talentum.</p></div>
-        <div role="tabpanel" id="panel-const" aria-labelledby="tab-const" class="tool-panel" data-tool="const" hidden><h3>Constelaciones organizacionales</h3><p>Representar fuera, en un espacio físico, las dinámicas que bloquean a un equipo o a una organización.</p></div>
+  <section class="section forest method-story">
+    <div class="method-pin">
+      <div class="method-copy">
+        <h2 class="section-h"><span class="line"><span>El método</span></span><span class="line"><span>que ya usan.</span></span></h2>
+        <p class="lede">Triángulo SySt®, CTT® y PDA Assessment. Talentum publica un método propio; la web actual no describe los vértices del triángulo, y aquí tampoco los reconstruimos.</p>
+        <div class="method-dots" aria-hidden="true"><span class="is-on"></span><span></span><span></span><span></span></div>
+      </div>
+      <div class="method-stage" aria-label="Herramientas del método, en secuencia">
+        <article class="mcard" data-step="0">
+          <h3>Triángulo SySt®</h3>
+          <p>Método propio, publicado como página en talentum.es. En esa misma página aparece el proyecto «Más que Mentoring. Grupo Thales». Los vértices no se describen en la web actual.</p>
+        </article>
+        <article class="mcard" data-step="1">
+          <h3>PDA Assessment</h3>
+          <p>Perfil conductual, de 10 a 20 minutos, para reportes individuales y de equipo.</p>
+        </article>
+        <article class="mcard" data-step="2">
+          <h3>CTT®</h3>
+          <p>Cultural Transformation Tools. Más de 12 años, más de 40 organizaciones y cerca de 1.000 líderes, según publica Talentum.</p>
+        </article>
+        <article class="mcard" data-step="3">
+          <h3>Constelaciones organizacionales</h3>
+          <p>Representar fuera, en un espacio físico, las dinámicas que bloquean a un equipo o a una organización.</p>
+        </article>
       </div>
     </div>
   </section>

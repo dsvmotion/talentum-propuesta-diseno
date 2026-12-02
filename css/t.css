@@ -376,3 +376,135 @@ textarea{min-height:120px;resize:vertical}
   *,*::before,*::after{animation:none !important;transition:none !important}
   .hero-visual img,.play-card,.leaf-follow{transform:none !important}
 }
+
+/* v5 motion / 3D */
+.hero-stage{
+  position:relative;
+  aspect-ratio:1022/554;
+  border-radius:var(--r-img);
+  overflow:hidden;
+  background:var(--mist);
+}
+.hero-stage .poster{
+  width:100%;height:100%;object-fit:cover;object-position:center 60%;
+  display:block;
+}
+.hero-stage canvas{
+  position:absolute;inset:0;width:100%;height:100%;
+  opacity:0;transition:opacity 700ms var(--ease-out);
+  pointer-events:none;
+}
+.hero-stage.is-live canvas{opacity:1;pointer-events:auto}
+.hero-stage.is-live .poster{opacity:0;position:absolute;inset:0}
+/* keep poster for LCP until live; after live it stays in DOM but hidden */
+
+body::before{
+  content:"";
+  pointer-events:none;
+  position:fixed;inset:0;z-index:60;opacity:.035;
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(255,102,0,.35), transparent 55%),
+    radial-gradient(900px 500px at 110% 20%, rgba(26,61,50,.28), transparent 50%);
+  animation:mistShift 28s var(--ease-in-out) infinite alternate;
+  mix-blend-mode:multiply;
+}
+@keyframes mistShift{
+  from{transform:translate3d(0,0,0) scale(1)}
+  to{transform:translate3d(-3%,2%,0) scale(1.06)}
+}
+
+.orbit-story{padding:0;position:relative;z-index:2;background:var(--mist)}
+.orbit-pin{
+  max-width:var(--max);
+  margin:0 auto;
+  padding:96px 0 48px;
+  perspective:1400px;
+}
+.orbit-mods,.mods.orbit-mods{
+  transform-style:preserve-3d;
+}
+.mod{will-change:transform}
+
+.method-story{
+  padding:0;
+  position:relative;
+  z-index:3;
+  overflow:hidden;
+  background-image:linear-gradient(160deg,var(--forest) 0%,#16352C 55%,var(--forest-soft) 100%);
+}
+.method-pin{
+  min-height:calc(100vh - 72px);
+  display:grid;
+  grid-template-columns:minmax(240px,0.85fr) minmax(0,1.15fr);
+  gap:clamp(24px,4vw,56px);
+  align-items:center;
+  padding:88px var(--pad) 56px;
+  max-width:calc(var(--max) + 2 * var(--pad));
+  margin:0 auto;
+  box-sizing:border-box;
+}
+.method-pin .section-h{grid-column:auto;max-width:12ch}
+.method-pin .lede{grid-column:auto;color:rgba(255,255,255,.78);margin-top:16px}
+.method-stage{
+  position:relative;
+  height:min(62vh,520px);
+  perspective:1400px;
+  transform-style:preserve-3d;
+}
+.mcard{
+  position:absolute;inset:12% 8%;
+  background:var(--paper);color:var(--graphite);
+  border-radius:var(--r-img);
+  padding:32px 32px 28px;
+  box-shadow:0 22px 50px rgba(0,0,0,.22);
+  transform-style:preserve-3d;
+  will-change:transform,opacity;
+  display:flex;flex-direction:column;justify-content:center;
+  backface-visibility:hidden;
+}
+.mcard h3{margin:0 0 12px;font-size:clamp(24px,3vw,34px);font-weight:400;letter-spacing:-0.03em}
+.mcard p{margin:0;color:var(--muted);font-size:17px;max-width:42ch}
+.method-dots{display:flex;gap:8px;margin-top:22px}
+.method-dots span{
+  width:8px;height:8px;border-radius:8px;background:rgba(255,255,255,.3);
+  transition:background 200ms var(--ease-out),transform 200ms var(--ease-out);
+}
+.method-dots span.is-on{background:var(--orange);transform:scale(1.25)}
+
+.files{perspective:1400px}
+.file{transform-style:preserve-3d;will-change:transform,opacity}
+
+.section.forest,.section.deep{
+  background-size:200% 200%;
+  background-image:linear-gradient(160deg,var(--forest) 0%,#16352C 55%,var(--forest-soft) 100%);
+}
+.section.deep{
+  background-image:linear-gradient(160deg,var(--deep) 0%,#2A2C32 60%,var(--deep) 100%);
+}
+
+@media (max-width:900px){
+  .hero-stage{order:-1}
+  .method-pin{
+    min-height:0;
+    display:block;
+    padding:72px var(--pad);
+  }
+  .method-stage{height:auto;position:relative;perspective:none}
+  .mcard{
+    position:relative;inset:auto;
+    margin:0 0 12px;
+    transform:none !important;
+    opacity:1 !important;
+  }
+  .method-dots{display:none}
+  body::before{animation:none;opacity:.025}
+}
+
+@media (prefers-reduced-motion:reduce){
+  body::before{animation:none}
+  .hero-stage canvas{display:none}
+  .hero-stage .poster{opacity:1;position:relative}
+  .mcard{transform:none !important;opacity:1 !important;position:relative;inset:auto;margin-bottom:12px}
+  .method-stage{height:auto}
+  .mod,.file{transform:none !important;opacity:1 !important}
+}
